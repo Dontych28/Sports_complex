@@ -1,0 +1,348 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1616" height="820" viewBox="0 0 1616 820" role="img" aria-labelledby="title desc">
+  <title id="title">Спорткомплекс — ER-диаграмма PostgreSQL</title>
+  <desc id="desc">Каждая дочерняя запись связана ровно с одним родителем. У родителя может быть от нуля до многих дочерних записей. Таблицы cart_items и order_items связывают занятия с пользователями и заявками соответственно.</desc>
+  <rect width="1616" height="820" fill="#ffffff" />
+  <g id="relations">
+    <g id="fk-sections.category_id">
+      <title>categories.id (1) — (0..*) sections.category_id</title>
+      <path d="M66 177 L24 177 L24 375 L66 375" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M58 168 L58 186" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M51 168 L51 186" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M66 366 L50 375 L66 384" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="43" cy="375" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-sessions.section_id">
+      <title>sections.id (1) — (0..*) sessions.section_id</title>
+      <path d="M318 337 L357 337 L357 425 L402 425" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M326 328 L326 346" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M333 328 L333 346" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M402 416 L386 425 L402 434" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="379" cy="425" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-sessions.trainer_id">
+      <title>trainers.id (1) — (0..*) sessions.trainer_id</title>
+      <path d="M318 573 L344 573 L344 463 L402 463" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M326 564 L326 582" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M333 564 L333 582" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M402 454 L386 463 L402 472" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="379" cy="463" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-sessions.hall_id">
+      <title>halls.id (1) — (0..*) sessions.hall_id</title>
+      <path d="M318 733 L366 733 L366 501 L402 501" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M326 724 L326 742" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M333 724 L333 742" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M402 492 L386 501 L402 510" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="379" cy="501" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-cart_items.session_id">
+      <title>sessions.id (1) — (0..*) cart_items.session_id</title>
+      <path d="M728 375 L820 375" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M736 366 L736 384" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M743 366 L743 384" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M820 366 L804 375 L820 384" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="797" cy="375" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-order_items.session_id">
+      <title>sessions.id (1) — (0..*) order_items.session_id</title>
+      <path d="M728 399 L768 399 L768 657 L820 657" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M736 390 L736 408" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M743 390 L743 408" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M820 648 L804 657 L820 666" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="797" cy="657" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-cart_items.user_id">
+      <title>users.id (1) — (0..*) cart_items.user_id</title>
+      <path d="M1236 337 L1156 337" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1228 328 L1228 346" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1221 328 L1221 346" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1156 328 L1172 337 L1156 346" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="1179" cy="337" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-orders.user_id">
+      <title>users.id (1) — (0..*) orders.user_id</title>
+      <path d="M1236 361 L1194 361 L1194 537 L1592 537 L1592 657 L1550 657" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1228 352 L1228 370" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1221 352 L1221 370" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1550 648 L1566 657 L1550 666" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="1573" cy="657" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-order_items.order_id">
+      <title>orders.id (1) — (0..*) order_items.order_id</title>
+      <path d="M1236 619 L1156 619" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1228 610 L1228 628" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1221 610 L1221 628" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1156 610 L1172 619 L1156 628" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="1179" cy="619" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+    <g id="fk-users.role_id">
+      <title>roles.id (1) — (0..*) users.role_id</title>
+      <path d="M1550 177 L1592 177 L1592 387 L1550 387" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1558 168 L1558 186" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1565 168 L1565 186" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M1550 378 L1566 387 L1550 396" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="1573" cy="387" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+    </g>
+  </g>
+  <g id="schema" font-family="Arial, sans-serif">
+    <g id="heading" transform="translate(36 18)">
+      <text x="0" y="42.95" font-size="37" font-weight="bold" fill="#142F4B" text-anchor="start">Спорткомплекс</text>
+      <text x="308" y="40.75" font-size="25" font-weight="normal" fill="#405972" text-anchor="start">ER-диаграмма базы данных</text>
+      <text x="1544" y="39.4" font-size="24" font-weight="bold" fill="#006A65" text-anchor="end">PostgreSQL</text>
+      <rect x="0" y="66" width="1544" height="2" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+    </g>
+    <g id="legend" transform="translate(402 112)">
+      <rect x="0" y="0" width="754" height="122" fill="#F2F6FA" stroke="none" stroke-width="1" rx="10" />
+      <rect x="18" y="21" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="35.0" y="38.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="59" y="39.3" font-size="18" font-weight="normal" fill="#112A43" text-anchor="start">первичный ключ</text>
+      <rect x="231" y="21" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="248.0" y="38.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="272" y="39.3" font-size="18" font-weight="normal" fill="#112A43" text-anchor="start">внешний ключ</text>
+      <rect x="421" y="21" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="439.0" y="38.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <text x="464" y="39.3" font-size="18" font-weight="normal" fill="#112A43" text-anchor="start">уникальность</text>
+      <rect x="602" y="21" width="54" height="24" fill="#F0E7F8" stroke="none" stroke-width="1" rx="5" />
+      <text x="629.0" y="38.6" font-size="16" font-weight="bold" fill="#69378B" text-anchor="middle">NULL</text>
+      <text x="663" y="39.3" font-size="18" font-weight="normal" fill="#112A43" text-anchor="start">допустим</text>
+      <rect x="18" y="59" width="718" height="1" fill="#CFDBE5" stroke="none" stroke-width="1" rx="0" />
+      <text x="18" y="95.3" font-size="18" font-weight="bold" fill="#112A43" text-anchor="start">1 родитель</text>
+      <path d="M144 89 L263 89" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M152 80 L152 98" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M159 80 L159 98" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M263 80 L247 89 L263 98" stroke="#344F69" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="240" cy="89" r="5.8" stroke="#344F69" stroke-width="2.3" fill="#FFFFFF" />
+      <text x="279" y="95.3" font-size="18" font-weight="bold" fill="#112A43" text-anchor="start">0..* дочерних записей</text>
+      <text x="736" y="94.95" font-size="17" font-weight="normal" fill="#405972" text-anchor="end">Поля без NULL обязательны</text>
+    </g>
+    <g id="categories" transform="translate(66 112)">
+      <rect x="0" y="0" width="252" height="122" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="252" height="46" fill="#225490" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="252" height="22" fill="#225490" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">categories</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="56" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">id</text>
+      <text x="238" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="250" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="30.0" y="108.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <text x="56" y="110.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">name</text>
+      <text x="238" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+    </g>
+    <g id="sections" transform="translate(66 272)">
+      <rect x="0" y="0" width="252" height="198" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="252" height="46" fill="#225490" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="252" height="22" fill="#225490" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">sections</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="56" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">id</text>
+      <text x="238" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="250" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="108.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="56" y="110.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">category_id</text>
+      <text x="238" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="122" width="250" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="129" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="30.0" y="146.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <text x="56" y="148.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">name</text>
+      <text x="238" y="147.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+      <rect x="1" y="160" width="250" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="186.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">description</text>
+      <text x="238" y="185.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+    </g>
+    <g id="trainers" transform="translate(66 508)">
+      <rect x="0" y="0" width="252" height="122" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="252" height="46" fill="#225490" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="252" height="22" fill="#225490" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">trainers</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="56" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">id</text>
+      <text x="238" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="250" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="110.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">full_name</text>
+      <text x="238" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+    </g>
+    <g id="halls" transform="translate(66 668)">
+      <rect x="0" y="0" width="252" height="122" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="252" height="46" fill="#225490" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="252" height="22" fill="#225490" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">halls</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="56" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">id</text>
+      <text x="238" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="250" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="30.0" y="108.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <text x="56" y="110.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">name</text>
+      <text x="238" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+    </g>
+    <g id="sessions" transform="translate(402 322)">
+      <rect x="0" y="0" width="326" height="468" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="326" height="46" fill="#006A65" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="326" height="22" fill="#006A65" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">sessions</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="56" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">id</text>
+      <text x="312" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="324" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="108.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="56" y="110.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">section_id</text>
+      <text x="312" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="122" width="324" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="129" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="146.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="56" y="148.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">trainer_id</text>
+      <text x="312" y="147.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="160" width="324" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="167" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="184.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="56" y="186.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">hall_id</text>
+      <text x="312" y="185.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="198" width="324" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="224.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">starts_at</text>
+      <text x="312" y="223.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">timestamptz</text>
+      <rect x="1" y="236" width="324" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="262.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">capacity</text>
+      <text x="312" y="261.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="274" width="324" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="300.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">price</text>
+      <text x="312" y="299.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">numeric(10,2)</text>
+      <rect x="1" y="312" width="324" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="338.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">is_active</text>
+      <text x="312" y="337.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">boolean</text>
+      <rect x="1" y="350" width="324" height="108" fill="#EFF8F6" stroke="none" stroke-width="1" rx="0" />
+      <rect x="1" y="452" width="324" height="15" fill="#EFF8F6" stroke="none" stroke-width="1" rx="6" />
+      <rect x="1" y="350" width="324" height="1" fill="#ACD6CF" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="379.3" font-size="18" font-weight="bold" fill="#006A65" text-anchor="start">Уникальные пары</text>
+      <rect x="13" y="396" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="31.0" y="413.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <text x="57" y="414.65" font-size="19" font-weight="normal" fill="#112A43" text-anchor="start">(hall_id, starts_at)</text>
+      <rect x="13" y="430" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="31.0" y="447.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <text x="57" y="448.65" font-size="19" font-weight="normal" fill="#112A43" text-anchor="start">(trainer_id, starts_at)</text>
+    </g>
+    <g id="cart_items" transform="translate(820 272)">
+      <rect x="0" y="0" width="336" height="160" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="336" height="46" fill="#514681" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="336" height="22" fill="#514681" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">cart_items</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <rect x="50" y="53" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="67.0" y="70.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="88" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">user_id</text>
+      <text x="322" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="334" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="108.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <rect x="50" y="91" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="67.0" y="108.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="88" y="110.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">session_id</text>
+      <text x="322" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="122" width="334" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="88" y="148.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">added_at</text>
+      <text x="322" y="147.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">timestamptz</text>
+    </g>
+    <g id="order_items" transform="translate(820 554)">
+      <rect x="0" y="0" width="336" height="160" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="336" height="46" fill="#514681" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="336" height="22" fill="#514681" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">order_items</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <rect x="50" y="53" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="67.0" y="70.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="88" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">order_id</text>
+      <text x="322" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="334" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="108.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <rect x="50" y="91" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="67.0" y="108.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="88" y="110.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">session_id</text>
+      <text x="322" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="122" width="334" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="88" y="148.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">unit_price</text>
+      <text x="322" y="147.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">numeric(10,2)</text>
+    </g>
+    <g id="roles" transform="translate(1236 112)">
+      <rect x="0" y="0" width="314" height="122" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="314" height="46" fill="#142F4B" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="314" height="22" fill="#142F4B" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">roles</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="56" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">id</text>
+      <text x="300" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="30.0" y="108.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <text x="56" y="110.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">code</text>
+      <text x="300" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+    </g>
+    <g id="users" transform="translate(1236 284)">
+      <rect x="0" y="0" width="314" height="236" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="314" height="46" fill="#142F4B" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="314" height="22" fill="#142F4B" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">users</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="56" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">id</text>
+      <text x="300" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="108.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="56" y="110.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">role_id</text>
+      <text x="300" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="122" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="148.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">full_name</text>
+      <text x="300" y="147.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+      <rect x="1" y="160" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="167" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="30.0" y="184.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <text x="56" y="186.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">email</text>
+      <text x="300" y="185.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+      <rect x="1" y="198" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="205" y="205" width="54" height="24" fill="#F0E7F8" stroke="none" stroke-width="1" rx="5" />
+      <text x="232.0" y="222.6" font-size="16" font-weight="bold" fill="#69378B" text-anchor="middle">NULL</text>
+      <text x="56" y="224.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">password_hash</text>
+      <text x="300" y="223.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+    </g>
+    <g id="orders" transform="translate(1236 554)">
+      <rect x="0" y="0" width="314" height="236" fill="#FFFFFF" stroke="#B3C5D3" stroke-width="1.5" rx="9" />
+      <rect x="0" y="0" width="314" height="46" fill="#142F4B" stroke="none" stroke-width="1" rx="9" />
+      <rect x="0" y="24" width="314" height="22" fill="#142F4B" stroke="none" stroke-width="1" rx="0" />
+      <text x="14" y="31.4" font-size="24" font-weight="bold" fill="#FFFFFF" text-anchor="start">orders</text>
+      <rect x="12" y="53" width="34" height="24" fill="#FFE9B3" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="70.6" font-size="16" font-weight="bold" fill="#754000" text-anchor="middle">PK</text>
+      <text x="56" y="72.0" font-size="20" font-weight="bold" fill="#112A43" text-anchor="start">id</text>
+      <text x="300" y="71.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="84" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="91" width="34" height="24" fill="#DDEBFF" stroke="none" stroke-width="1" rx="5" />
+      <text x="29.0" y="108.6" font-size="16" font-weight="bold" fill="#174C94" text-anchor="middle">FK</text>
+      <text x="56" y="110.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">user_id</text>
+      <text x="300" y="109.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">integer</text>
+      <rect x="1" y="122" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <rect x="12" y="129" width="36" height="24" fill="#D3F2E9" stroke="none" stroke-width="1" rx="5" />
+      <text x="30.0" y="146.6" font-size="16" font-weight="bold" fill="#09594F" text-anchor="middle">UQ</text>
+      <rect x="205" y="129" width="54" height="24" fill="#F0E7F8" stroke="none" stroke-width="1" rx="5" />
+      <text x="232.0" y="146.6" font-size="16" font-weight="bold" fill="#69378B" text-anchor="middle">NULL</text>
+      <text x="56" y="148.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">legacy_number</text>
+      <text x="300" y="147.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+      <rect x="1" y="160" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="186.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">status</text>
+      <text x="300" y="185.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">text</text>
+      <rect x="1" y="198" width="312" height="1" fill="#D9E3EC" stroke="none" stroke-width="1" rx="0" />
+      <text x="56" y="224.0" font-size="20" font-weight="normal" fill="#112A43" text-anchor="start">created_at</text>
+      <text x="300" y="223.65" font-size="19" font-weight="normal" fill="#405972" text-anchor="end">timestamptz</text>
+    </g>
+  </g>
+</svg>

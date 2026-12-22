@@ -1,0 +1,31 @@
+{
+  "name": "sport_complex",
+  "version": "1.0.0",
+  "description": "Учебный сайт для записи на занятия. Сейчас готова структура PostgreSQL и пример переноса исходных данных; сервер Node.js и интерфейс ещё не реализованы.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.cjs",
+    "test": "node --test tests/utils.test.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dontych28/Sports_complex.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Dontych28/Sports_complex/issues"
+  },
+  "homepage": "https://github.com/Dontych28/Sports_complex#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "pg": "^8.23.1"
+  }
+}
