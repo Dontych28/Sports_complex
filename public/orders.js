@@ -1,4 +1,3 @@
-// Управление заявками доступно менеджеру и администратору.
 const ordersDialog = document.getElementById('ordersDialog');
 const orderList = document.getElementById('orderList');
 const orderFilter = document.getElementById('orderFilter');

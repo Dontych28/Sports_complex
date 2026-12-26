@@ -1,10 +1,7 @@
-// Поиск занятий по названию
 function searchSessions(sessions, searchText) {
 
-    // Удаляем пробелы и приводим текст к нижнему регистру
     const search = searchText.trim().toLowerCase();
 
-    // Возвращаем подходящие занятия
     return sessions.filter(function(session) {
 
         return session.section
@@ -14,10 +11,8 @@ function searchSessions(sessions, searchText) {
 }
 
 
-// Фильтрация занятий по секции
 function filterSessions(sessions, section) {
 
-    // Если секция не выбрана, возвращаем все занятия
     if (section === '') {
         return sessions;
     }
@@ -29,15 +24,12 @@ function filterSessions(sessions, section) {
 }
 
 
-// Сортировка занятий
 function sortSessions(sessions, sortType) {
 
-    // Создаём копию массива
     const result = [...sessions];
 
     switch (sortType) {
 
-        // По возрастанию цены
         case 'priceAsc':
 
             result.sort(function(a, b) {
@@ -46,7 +38,6 @@ function sortSessions(sessions, sortType) {
 
             break;
 
-        // По убыванию цены
         case 'priceDesc':
 
             result.sort(function(a, b) {
@@ -55,7 +46,6 @@ function sortSessions(sessions, sortType) {
 
             break;
 
-        // По возрастанию даты
         case 'dateAsc':
 
             result.sort(function(a, b) {
@@ -64,7 +54,6 @@ function sortSessions(sessions, sortType) {
 
             break;
 
-        // По убыванию даты
         case 'dateDesc':
 
             result.sort(function(a, b) {
@@ -78,28 +67,22 @@ function sortSessions(sessions, sortType) {
 }
 
 
-// Расчёт общей стоимости корзины
 function calculateCartTotal(cart) {
 
     let total = 0;
 
-    // Перебираем занятия в корзине
     for (const item of cart) {
 
-        // Учитываем только доступные занятия
         if (item.available) {
 
-            // Считаем стоимость в копейках
             total += Math.round(Number(item.price) * 100);
         }
     }
 
-    // Возвращаем стоимость в рублях
     return total / 100;
 }
 
 
-// Экспорт функций для тестирования в Node.js
 if (typeof module !== 'undefined' && module.exports) {
 
     module.exports = {

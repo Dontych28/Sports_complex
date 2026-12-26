@@ -1,4 +1,3 @@
-// Получаем элементы HTML-страницы
 const catalog = document.getElementById('catalog');
 const message = document.getElementById('message');
 
@@ -6,11 +5,9 @@ const searchInput = document.getElementById('search');
 const filterSelect = document.getElementById('filter');
 const sortSelect = document.getElementById('sort');
 
-// Массив всех занятий, полученных с сервера
 let sessions = [];
 let latestCatalogRequest = 0;
 
-// Загрузка занятий с сервера
 async function loadSessions() {
     const requestId = ++latestCatalogRequest;
     try {
@@ -41,16 +38,12 @@ async function loadSessions() {
     }
 }
 
-// Создание списка секций для фильтра
 function createFilter() {
 
-    // Запоминаем выбранную секцию
     const selectedSection = filterSelect.value;
 
-    // Очищаем старые элементы
     filterSelect.replaceChildren();
 
-    // Создаём вариант "Все секции"
     const allOption = document.createElement('option');
 
     allOption.value = '';
@@ -58,14 +51,12 @@ function createFilter() {
 
     filterSelect.appendChild(allOption);
 
-    // Получаем уникальные названия секций
     const sections = new Set();
 
     for (const session of sessions) {
         sections.add(session.section);
     }
 
-    // Добавляем секции в список
     for (const section of sections) {
 
         const option = document.createElement('option');
@@ -76,20 +67,16 @@ function createFilter() {
         filterSelect.appendChild(option);
     }
 
-    // Восстанавливаем выбранный фильтр
     if (sections.has(selectedSection)) {
         filterSelect.value = selectedSection;
     }
 }
 
 
-// Отображение карточек занятий
 function displaySessions(list) {
 
-    // Очищаем старые карточки
     catalog.replaceChildren();
 
-    // Проверяем наличие результатов
     if (list.length === 0) {
         message.textContent = 'Занятия не найдены';
         return;
@@ -136,7 +123,6 @@ function displaySessions(list) {
             maximumFractionDigits: 2
         });
 
-        // Показываем кнопку только администратору
         if (currentUser && currentUser.role === 'admin') {
 
             const editButton = document.createElement('button');
@@ -145,7 +131,6 @@ function displaySessions(list) {
             editButton.className = 'edit-button';
             editButton.type = 'button';
 
-            // Обработка нажатия кнопки
             editButton.addEventListener('click', function() {
                 openEditDialog(session);
             });
@@ -162,7 +147,6 @@ function displaySessions(list) {
             body.appendChild(actions);
         }
 
-        // Кнопка добавления занятия для клиента
         if (currentUser && currentUser.role === 'customer') {
 
             const addButton = document.createElement('button');
@@ -170,12 +154,10 @@ function displaySessions(list) {
             addButton.className = 'add-cart-button';
             addButton.type = 'button';
 
-            // Проверяем наличие занятия в корзине
             const inCart = cart.some(function(item) {
                 return item.id === session.id;
             });
 
-            // Проверяем состояние корзины
             if (!cartLoaded || cartLoading) {
 
                 addButton.textContent = 'В корзину';
@@ -217,50 +199,39 @@ function displaySessions(list) {
             }
         }
 
-        // Добавляем карточку в каталог
         catalog.appendChild(card);
     }
 }
 
 
-// Обновление каталога занятий
 function updateCatalog() {
 
-    // Получаем значения элементов управления
     const search = searchInput.value;
     const filter = filterSelect.value;
     const sort = sortSelect.value;
 
-    // Выполняем поиск
     let result = searchSessions(sessions, search);
 
-    // Выполняем фильтрацию
     result = filterSessions(result, filter);
 
-    // Выполняем сортировку
     result = sortSessions(result, sort);
 
-    // Отображаем полученные занятия
     displaySessions(result);
 }
 
 
-// Обработчики событий
 searchInput.addEventListener('input', updateCatalog);
 filterSelect.addEventListener('change', updateCatalog);
 sortSelect.addEventListener('change', updateCatalog);
 
 
-// Загружаем занятия при открытии страницы
 loadSessions();
 
-// Окно входа и личного кабинета
 const accountDialog = document.getElementById('accountDialog');
 for (const button of document.querySelectorAll('#accountButton, #footerAccount')) {
     button.addEventListener('click', () => accountDialog.showModal());
 }
 
-// Показываем сообщения об истечении сессии даже при закрытом окне входа.
 const accountNotice = new MutationObserver(() => {
     if (!accountDialog.open && authMessage.classList.contains('error') && authMessage.textContent) {
         accountDialog.showModal();
@@ -268,7 +239,6 @@ const accountNotice = new MutationObserver(() => {
 });
 accountNotice.observe(authMessage, { childList: true });
 
-// Мобильная навигация
 const menuButton = document.getElementById('menuButton');
 const navigation = document.getElementById('navigation');
 
@@ -297,7 +267,6 @@ document.addEventListener('keydown', event => {
     }
 });
 
-// Фотографии комплекса
 const photos = document.querySelectorAll('.photos img');
 const photoProgress = document.querySelector('.position progress');
 const photoLabel = document.getElementById('photoLabel');

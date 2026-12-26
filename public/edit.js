@@ -1,4 +1,3 @@
-// Общая форма добавления и редактирования занятия
 const editDialog = document.getElementById('editDialog');
 const editForm = document.getElementById('editForm');
 const editHeading = document.getElementById('editHeading');
@@ -85,7 +84,6 @@ function fillOptions(select, rows, selectedId, placeholder) {
     select.value = selectedId ?? '';
 }
 
-// Время на форме и в каталоге всегда московское.
 function fillSessionTime(startsAt) {
     const formatter = new Intl.DateTimeFormat('ru-RU', {
         timeZone: 'Europe/Moscow',
@@ -131,7 +129,6 @@ async function openEditDialog(session = null) {
     catalogMessage.textContent = '';
     editHeading.textContent = session ? 'Редактирование занятия' : 'Новое занятие';
 
-    // Секцию и тренера выбирают при создании занятия.
     editSection.disabled = Boolean(session);
     editTrainer.disabled = Boolean(session);
     editSection.replaceChildren();
@@ -148,7 +145,6 @@ async function openEditDialog(session = null) {
     saveButton.textContent = 'Загрузка…';
     editDialog.showModal();
 
-    // Закрытие формы отменяет загрузку справочников для этой карточки.
     const controller = new AbortController();
     editDialog.addEventListener('close', () => controller.abort(), { once: true });
 
@@ -188,7 +184,6 @@ editDialog.addEventListener('cancel', event => {
 });
 
 function showSavedSession(data) {
-    // Сбрасываем только те условия поиска, которые скрывают новое занятие.
     const saved = sessions.find(session => session.id === data.id);
     const selector = '[data-session-id="' + data.id + '"]';
     let card = catalog.querySelector(selector);

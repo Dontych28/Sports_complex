@@ -1,4 +1,3 @@
-// Получаем элементы формы авторизации
 const loginForm = document.getElementById('loginForm');
 const loginBlock = document.getElementById('loginBlock');
 const userBlock = document.getElementById('userBlock');
@@ -12,10 +11,8 @@ const userRole = document.getElementById('userRole');
 const logoutButton = document.getElementById('logoutButton');
 const authMessage = document.getElementById('authMessage');
 
-// Текущий авторизованный пользователь
 let currentUser = null;
 
-// Отображение информации о пользователе
 function displayUser(user) {
 
     const previousId = currentUser?.id;
@@ -28,15 +25,12 @@ function displayUser(user) {
 
     if (user) {
 
-        // Скрываем форму входа
         loginBlock.hidden = true;
 
-        // Показываем информацию о пользователе
         userBlock.hidden = false;
 
         userName.textContent = 'Имя: ' + user.fullName;
 
-        // Переводим название роли на русский язык
         let roleName;
 
         switch (user.role) {
@@ -61,32 +55,25 @@ function displayUser(user) {
     }
     else {
 
-        // Показываем форму входа
         loginBlock.hidden = false;
 
-        // Скрываем информацию о пользователе
         userBlock.hidden = true;
 
         userName.textContent = '';
         userRole.textContent = '';
     }
 
-    // Обновляем корзину после смены пользователя
     updateCartForUser();
 
-    // В каталоге есть индивидуальная отметка об уже поданной заявке.
     if (previousId !== user?.id) {
         loadSessions();
     }
 }
 
-// Обработка отправки формы авторизации
 loginForm.addEventListener('submit', async function(event) {
 
-    // Отменяем стандартную перезагрузку страницы
     event.preventDefault();
 
-    // Получаем введённые данные
     const email = emailInput.value.trim();
     const password = passwordInput.value;
 
@@ -94,7 +81,6 @@ loginForm.addEventListener('submit', async function(event) {
 
     try {
 
-        // Отправляем данные на сервер
         const response = await fetch('/api/login', {
 
             method: 'POST',
@@ -111,7 +97,6 @@ loginForm.addEventListener('submit', async function(event) {
 
         const data = await response.json();
 
-        // Проверяем наличие ошибки
         if (!response.ok) {
 
             authMessage.textContent = data.error;
@@ -120,13 +105,10 @@ loginForm.addEventListener('submit', async function(event) {
             return;
         }
 
-        // Отображаем пользователя
         displayUser(data.user);
 
-        // Очищаем форму
         loginForm.reset();
 
-        // Выводим сообщение об успешном входе
         authMessage.textContent = 'Вход выполнен успешно';
         authMessage.className = 'success';
 
@@ -141,7 +123,6 @@ loginForm.addEventListener('submit', async function(event) {
 });
 
 
-// Проверяем наличие активной сессии
 async function checkAuthorization() {
 
     try {
@@ -172,7 +153,6 @@ async function checkAuthorization() {
 }
 
 
-// Выход из аккаунта
 logoutButton.addEventListener('click', async function() {
 
     try {
@@ -191,7 +171,6 @@ logoutButton.addEventListener('click', async function() {
             return;
         }
 
-        // Убираем информацию о пользователе
         displayUser(null);
 
         authMessage.textContent = 'Вы вышли из аккаунта';
@@ -207,5 +186,4 @@ logoutButton.addEventListener('click', async function() {
     }
 });
 
-// Проверяем авторизацию после загрузки всех скриптов
 document.addEventListener('DOMContentLoaded', checkAuthorization);

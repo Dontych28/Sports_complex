@@ -7,10 +7,8 @@ const crypto = require('node:crypto');
 
 const app = express();
 
-// Разрешаем серверу принимать данные в формате JSON
 app.use(express.json());
 
-// Настройка пользовательских сессий
 app.use(session({
     secret: crypto.randomBytes(32).toString('hex'),
     resave: false,
@@ -27,31 +25,25 @@ app.use(session({
 app.use(express.static('public'));
 const pool = new Pool({ connectionTimeoutMillis: 3000 });
 
-// Проверка прав администратора
 function checkAdmin(req, res, next) {
 
-    // Проверяем авторизацию
     if (!req.session.user) {
         return res.status(401).json({
             error: 'Необходимо войти в аккаунт'
         });
     }
 
-    // Проверяем роль пользователя
     if (req.session.user.role !== 'admin') {
         return res.status(403).json({
             error: 'Недостаточно прав доступа'
         });
     }
 
-    // Разрешаем выполнение следующей функции
     next();
 }
 
-// Проверка прав клиента
 function checkCustomer(req, res, next) {
 
-    // Проверяем авторизацию
     if (!req.session.user) {
 
         return res.status(401).json({
@@ -59,7 +51,6 @@ function checkCustomer(req, res, next) {
         });
     }
 
-    // Проверяем роль пользователя
     if (req.session.user.role !== 'customer') {
 
         return res.status(403).json({
@@ -67,11 +58,9 @@ function checkCustomer(req, res, next) {
         });
     }
 
-    // Разрешаем выполнение запроса
     next();
 }
 
-// Корзина не влияет на доступность. Места занимают только действующие заявки.
 const sessionDetails = `
     SELECT s.id, s.section_id, sec.name AS section, sec.description,
            s.trainer_id, t.full_name AS trainer, s.hall_id, h.name AS hall,
@@ -109,14 +98,11 @@ app.get('/api/session-options', checkAdmin, async (req, res) => {
     res.json({ sections: sections.rows, trainers: trainers.rows, halls: halls.rows });
 });
 
-// Авторизация пользователя
 app.post('/api/login', async (req, res) => {
 
     try {
-        // Получаем данные из формы авторизации
         const { email, password } = req.body || {};
 
-        // Проверяем заполнение полей
         if (
             typeof email !== 'string' ||
             typeof password !== 'string' ||
@@ -128,7 +114,6 @@ app.post('/api/login', async (req, res) => {
             });
         }
 
-        // Ищем пользователя в базе данных
         const result = await pool.query(
             `SELECT
                 users.id,
@@ -142,7 +127,6 @@ app.post('/api/login', async (req, res) => {
             [email.trim().toLowerCase()]
         );
 
-        // Проверяем существование пользователя
         if (result.rows.length === 0) {
             return res.status(401).json({
                 error: 'Неверная почта или пароль'
@@ -151,27 +135,23 @@ app.post('/api/login', async (req, res) => {
 
         const user = result.rows[0];
 
-        // Проверяем наличие установленного пароля
         if (!user.password_hash) {
             return res.status(401).json({
                 error: 'Неверная почта или пароль'
             });
         }
 
-        // Сравниваем введённый пароль с хешем
         const isPasswordCorrect = await bcrypt.compare(
             password,
             user.password_hash
         );
 
-        // Проверяем результат сравнения
         if (!isPasswordCorrect) {
             return res.status(401).json({
                 error: 'Неверная почта или пароль'
             });
         }
 
-        // Создаём новую сессию после успешного входа
         req.session.regenerate(function(error) {
 
             if (error) {
@@ -180,7 +160,6 @@ app.post('/api/login', async (req, res) => {
                 });
             }
 
-            // Сохраняем информацию о пользователе
             req.session.user = {
                 id: user.id,
                 fullName: user.full_name,
@@ -188,7 +167,6 @@ app.post('/api/login', async (req, res) => {
                 role: user.role
             };
 
-            // Сохраняем сессию на сервере
             req.session.save(function(error) {
 
                 if (error) {
@@ -197,7 +175,6 @@ app.post('/api/login', async (req, res) => {
                     });
                 }
 
-                // Отправляем результат клиенту
                 res.json({
                     message: 'Авторизация выполнена успешно',
                     user: req.session.user
@@ -215,7 +192,6 @@ app.post('/api/login', async (req, res) => {
     }
 });
 
-// Проверка текущей авторизации
 app.get('/api/me', (req, res) => {
 
     if (req.session.user) {
@@ -231,10 +207,8 @@ app.get('/api/me', (req, res) => {
     }
 });
 
-// Выход из аккаунта
 app.post('/api/logout', (req, res) => {
 
-    // Удаляем пользовательскую сессию
     req.session.destroy(function(error) {
 
         if (error) {
@@ -243,7 +217,6 @@ app.post('/api/logout', (req, res) => {
             });
         }
 
-        // Удаляем cookie браузера
         res.clearCookie('connect.sid');
 
         res.json({
@@ -314,7 +287,6 @@ app.post('/api/sessions', checkAdmin, async (req, res) => {
     res.status(201).json({ id: rows[0].id, message: 'Занятие добавлено' });
 });
 
-// Считаем записи после блокировки занятия, как при оформлении заявки.
 async function lockSessionAndCountBookings(client, id) {
     if (!positiveInteger(id)) {
         throw new RequestError(400, 'Некорректный идентификатор занятия');
@@ -358,7 +330,6 @@ app.put('/api/sessions/:id', checkAdmin, async (req, res) => {
             throw new RequestError(409, 'Уже занято мест: ' + occupied);
         }
 
-        // Старые клиенты могут отправлять изменения без идентификатора зала.
         await client.query(
             `UPDATE sessions SET starts_at = $1, price = $2, capacity = $3,
                     hall_id = COALESCE($4, hall_id) WHERE id = $5`,
@@ -423,7 +394,6 @@ app.delete('/api/cart/:id', checkCustomer, async (req, res) => {
     res.json({ message: 'Занятие удалено из корзины' });
 });
 
-// Сравниваем с той корзиной, которую клиент видел перед отправкой формы.
 function sameCart(items, expected) {
     if (!Array.isArray(expected) || expected.length !== items.length) return false;
     const byId = new Map(expected.map(item => [item?.id, item]));
@@ -439,7 +409,6 @@ app.post('/api/orders', checkCustomer, async (req, res) => {
     const expected = req.body?.items;
 
     const id = await transaction(async client => {
-        // Блокируем выбранные позиции и занятия в одном порядке для всех клиентов.
         const selection = await client.query(
             `SELECT s.id FROM cart_items c
              JOIN sessions s ON s.id = c.session_id
@@ -450,7 +419,6 @@ app.post('/api/orders', checkCustomer, async (req, res) => {
         }
         const ids = selection.rows.map(row => row.id);
 
-        // После ожидания блокировок новый запрос видит уже оформленные заявки.
         const { rows } = await client.query(
             sessionDetails + ' WHERE s.id = ANY($2::int[])', [userId, ids]
         );
@@ -480,7 +448,6 @@ app.post('/api/orders', checkCustomer, async (req, res) => {
     res.status(201).json({ id, message: `Заявка №${id} оформлена и ожидает подтверждения` });
 });
 
-// Заявками управляют сотрудники. Изменять само расписание может только администратор.
 function checkOrderStaff(req, res, next) {
     const user = req.session.user;
     if (!user) throw new RequestError(401, 'Необходимо войти в аккаунт');
@@ -491,7 +458,6 @@ function checkOrderStaff(req, res, next) {
 }
 
 app.get('/api/orders', checkOrderStaff, async (req, res) => {
-    // Сумма и цены позиций берутся на момент подачи заявки.
     const { rows } = await pool.query(`
         SELECT o.id, o.legacy_number, o.status, o.created_at, u.full_name, u.email,
                COALESCE(sum(oi.unit_price), 0) AS total,
@@ -522,7 +488,6 @@ app.patch('/api/orders/:id', checkOrderStaff, async (req, res) => {
         throw new RequestError(400, 'Некорректный исходный статус заявки');
     }
 
-    // Условие проверяется в самом UPDATE, в том числе после ожидания другого сотрудника.
     const result = await pool.query(
         `UPDATE orders SET status = $2
          WHERE id = $1 AND ($3::text IS NULL OR status = $3)

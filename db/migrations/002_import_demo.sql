@@ -1,6 +1,5 @@
 BEGIN;
 
--- Исходная выгрузка: одна строка на заявку, занятия записаны списком.
 CREATE TEMP TABLE legacy_orders (
   number text PRIMARY KEY, customer text NOT NULL, email text NOT NULL,
   status text NOT NULL, created_at timestamptz NOT NULL, items jsonb NOT NULL
@@ -60,7 +59,6 @@ SELECT * FROM jsonb_to_recordset($data$
 $data$::jsonb) AS r(number text, customer text, email text, status text,
                    created_at timestamptz, items jsonb);
 
--- Промежуточный набор: одна строка на позицию заявки.
 CREATE TEMP VIEW legacy_items AS
 SELECT o.number, i.*
 FROM legacy_orders o
@@ -74,7 +72,6 @@ INSERT INTO sections (category_id, name)
 SELECT DISTINCT c.id, i.section FROM legacy_items i
 JOIN categories c ON c.name = i.category;
 
--- Сопоставление по коду из источника, а не по ФИО: у тренеров могут совпадать имена.
 CREATE TEMP TABLE trainer_map (
   trainer_ref text PRIMARY KEY, trainer_id integer NOT NULL
 ) ON COMMIT DROP;
@@ -95,7 +92,6 @@ JOIN sections s ON s.name = i.section
 JOIN trainer_map t USING (trainer_ref)
 JOIN halls h ON h.name = i.hall;
 
--- Для импортированных клиентов не создаём и не храним пароль по умолчанию.
 INSERT INTO users (role_id, full_name, email)
 SELECT DISTINCT r.id, o.customer, lower(btrim(o.email)) FROM legacy_orders o
 CROSS JOIN roles r WHERE r.code = 'customer';

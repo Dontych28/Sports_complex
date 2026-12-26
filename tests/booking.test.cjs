@@ -1,5 +1,3 @@
-// Для отдельной тестовой PostgreSQL задайте SPORT_TEST_DATABASE_URL,
-// затем выполните node --test tests/booking.test.cjs.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
@@ -152,7 +150,6 @@ test('Миграция, каталог и запись на занятия че�
     await first('POST', 'cart', selection, 409);
     t.diagnostic('Заявка на конкретное занятие, проверка роли и сохранение исторических цен прошли проверку');
 
-    // Устаревший экран корзины не должен приводить к списанию новой цены.
     await second('POST', 'cart', selection, 201);
     await second('POST', 'cart', { sessionId: boxing[0].id }, 201);
     const beforeEdit = await second('GET', 'cart');
@@ -181,7 +178,6 @@ test('Миграция, каталог и запись на занятия че�
     assert.deepEqual(await history(), original);
     t.diagnostic('Смена времени, зала, цены и вместимости, повтор миграции и заявка на два занятия проверены');
 
-    // Оба клиента могут положить одно оставшееся место в корзину.
     const newSession = {
         ...changes,
         sectionId: chosen.section_id,
@@ -250,7 +246,6 @@ test('Миграция, каталог и запись на занятия че�
     assert.equal(await remaining(id), 1);
     t.diagnostic('Права на просмотр и обработку заявок, исторические цены и освобождение мест проверены');
 
-    // Оба сотрудника открыли одну и ту же новую заявку до решения коллеги.
     const combinedRoute = 'orders/' + combined.id;
     const decisions = await Promise.all([
         manager('PATCH', combinedRoute, confirm, null),
